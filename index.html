@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Sistema oficial de verificación de originalidad de LEZA PRODUCCIONES.">
+
+    <title>LEZA ACCES | Verificador de Originalidad</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+
+    <main class="container">
+
+        <!-- ENCABEZADO -->
+
+        <header class="header">
+
+            <div class="brand">
+                <img src="logo.png" alt="LEZA PRODUCCIONES" class="logo">
+
+                <div class="brand-text">
+                    <h1>LEZA</h1>
+                    <span>PRODUCCIONES</span>
+                </div>
+            </div>
+
+            <div class="private-label">
+                <span class="status-dot"></span>
+                SISTEMA PRIVADO
+            </div>
+
+        </header>
+
+
+        <!-- ACCESO -->
+
+        <section id="loginScreen" class="screen login-screen">
+
+            <div class="section-icon">
+                <span>◆</span>
+            </div>
+
+            <div class="section-heading">
+                <span class="eyebrow">ACCESO RESTRINGIDO</span>
+
+                <h2>Bienvenido</h2>
+
+                <p>
+                    Introducí tu código de acceso para ingresar
+                    al sistema de verificación.
+                </p>
+            </div>
+
+            <form id="loginForm">
+
+                <label for="accessCode">
+                    Código de acceso
+                </label>
+
+                <div class="input-wrapper">
+                    <input
+                        type="password"
+                        id="accessCode"
+                        placeholder="Introducir código"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        class="visibility-button"
+                        aria-label="Mostrar u ocultar código"
+                    >
+                        ◉
+                    </button>
+                </div>
+
+                <button type="submit" id="loginButton" class="primary-button">
+                    <span>INGRESAR AL SISTEMA</span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+                <p id="loginMessage" class="message"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- VERIFICADOR -->
+
+        <section id="verifierScreen" class="screen verifier-screen hidden">
+
+            <div class="dashboard-top">
+
+                <div>
+                    <span class="eyebrow">PANEL DE CONTROL</span>
+                    <h2>Verificador</h2>
+
+                    <p>
+                        Comprobá la originalidad de los integrantes
+                        del equipo de LEZA PRODUCCIONES.
+                    </p>
+                </div>
+
+                <button id="logoutButton" class="logout-button">
+                    <span>↪</span>
+                    Salir
+                </button>
+
+            </div>
+
+
+            <div class="verification-card">
+
+                <div class="card-heading">
+                    <div class="card-icon">⌕</div>
+
+                    <div>
+                        <h3>Verificar integrante</h3>
+                        <p>Ingresá el código de identificación.</p>
+                    </div>
+                </div>
+
+                <form id="verifyForm">
+
+                    <label for="memberCode">
+                        Código del integrante
+                    </label>
+
+                    <input
+                        type="text"
+                        id="memberCode"
+                        placeholder="Ej. 32445"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button
+                        type="submit"
+                        id="verifyButton"
+                        class="primary-button"
+                    >
+                        <span>VERIFICAR ORIGINALIDAD</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+
+                    <p id="verifyMessage" class="message"></p>
+
+                </form>
+
+            </div>
+
+
+            <!-- RESULTADO -->
+
+            <section id="resultSection" class="result-section hidden">
+
+                <div class="result-header">
+                    <div>
+                        <span class="eyebrow">RESULTADO DE CONSULTA</span>
+                        <h3>Información del integrante</h3>
+                    </div>
+
+                    <span id="resultBadge" class="result-badge">
+                        ORIGINAL
+                    </span>
+                </div>
+
+                <div class="member-profile">
+
+                    <div class="member-photo-container">
+                        <img
+                            id="memberPhoto"
+                            class="member-photo"
+                            alt="Fotografía del integrante"
+                        >
+                    </div>
+
+                    <div class="member-information">
+
+                        <span class="information-label">
+                            NOMBRE COMPLETO
+                        </span>
+
+                        <h2 id="memberName">-</h2>
+
+                        <div class="information-grid">
+
+                            <div class="information-item">
+                                <span class="information-label">
+                                    CÓDIGO
+                                </span>
+
+                                <strong id="memberCodeResult">-</strong>
+                            </div>
+
+                            <div class="information-item">
+                                <span class="information-label">
+                                    FUNCIÓN
+                                </span>
+
+                                <strong id="memberFunction">-</strong>
+                            </div>
+
+                            <div class="information-item full-width">
+                                <span class="information-label">
+                                    FECHA DE REGISTRO
+                                </span>
+
+                                <strong id="memberDate">-</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="originality-footer">
+                    <span class="status-dot"></span>
+
+                    Registro obtenido directamente de
+                    LEZA SOCIOS.
+                </div>
+
+            </section>
+
+
+            <!-- RESULTADO NO VÁLIDO -->
+
+            <section id="invalidSection" class="invalid-section hidden">
+
+                <div class="invalid-icon">!</div>
+
+                <h3>Código no válido</h3>
+
+                <p>
+                    No se encontró un registro reconocido como
+                    integrante del equipo de LEZA PRODUCCIONES.
+                </p>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                LEZA PRODUCCIONES · VERIFICADOR OFICIAL
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
